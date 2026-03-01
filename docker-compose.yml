@@ -1,0 +1,45 @@
+services:
+  hazelcast-node1:
+    image: hazelcast/hazelcast:5.3
+    container_name: hazelcast-node1
+    ports:
+      - "5701:5701"
+    volumes:
+      - ./config/hazelcast.xml:/opt/hazelcast/config/hazelcast-docker.xml
+    networks:
+      - hazelcast-network
+
+  hazelcast-node2:
+    image: hazelcast/hazelcast:5.3
+    container_name: hazelcast-node2
+    ports:
+      - "5702:5701"
+    volumes:
+      - ./config/hazelcast.xml:/opt/hazelcast/config/hazelcast-docker.xml
+    networks:
+      - hazelcast-network
+
+  hazelcast-node3:
+    image: hazelcast/hazelcast:5.3
+    container_name: hazelcast-node3
+    ports:
+      - "5703:5701"
+    volumes:
+      - ./config/hazelcast.xml:/opt/hazelcast/config/hazelcast-docker.xml
+    networks:
+      - hazelcast-network
+
+  management-center:
+    image: hazelcast/management-center:5.3
+    container_name: hazelcast-mc
+    ports:
+      - "8080:8080"
+    environment:
+      - MC_DEFAULT_CLUSTER=dev
+      - MC_DEFAULT_CLUSTER_MEMBERS=hazelcast-node1:5701,hazelcast-node2:5701,hazelcast-node3:5701
+    networks:
+      - hazelcast-network
+
+networks:
+  hazelcast-network:
+    driver: bridge

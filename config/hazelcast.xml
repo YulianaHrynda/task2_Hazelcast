@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hazelcast xmlns="http://www.hazelcast.com/schema/config"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.hazelcast.com/schema/config
+           http://www.hazelcast.com/schema/config/hazelcast-config-5.3.xsd">
+
+    <cluster-name>dev</cluster-name>
+
+    <network>
+        <join>
+            <multicast enabled="false"/>
+            <tcp-ip enabled="true">
+                <member>hazelcast-node1</member>
+                <member>hazelcast-node2</member>
+                <member>hazelcast-node3</member>
+            </tcp-ip>
+        </join>
+    </network>
+
+    <!-- Bounded queue configuration for Task 8 -->
+    <queue name="bounded-queue">
+        <max-size>10</max-size>
+        <backup-count>1</backup-count>
+    </queue>
+
+    <queue name="bounded-queue-full-test">
+        <max-size>10</max-size>
+        <backup-count>1</backup-count>
+    </queue>
+
+</hazelcast>
